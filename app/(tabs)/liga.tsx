@@ -9,6 +9,9 @@ import {
   View
 } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
+import {
+  cantidadJugadores
+} from '../data/jugadores';
 import { TODAS_LAS_LIGAS, generarCalendario, getEquipoRivalById, getLigaById } from '../data/ligas';
 import {
   EquipoTabla,
@@ -25,7 +28,7 @@ export default function LigaScreen() {
   const [modalSeleccion, setModalSeleccion] = useState(false);
   const [simulando, setSimulando] = useState(false);
 
-  const hasTeam = user?.currentTeam && user.currentTeam.length === 6;
+  const hasTeam = user?.currentTeam && user.currentTeam.length === cantidadJugadores.TOTAL;
   const hasActiveLiga = user?.activeLiga !== null;
 
   useEffect(() => {
@@ -160,9 +163,8 @@ export default function LigaScreen() {
       mensaje,
       [
         {
-          text: 'Ver Tabla Final',
+          text: 'Cerrar',
           onPress: () => {
-            // La tabla ya se muestra en pantalla
           },
         },
         {
@@ -321,8 +323,21 @@ export default function LigaScreen() {
       </View>
     );
   }
+  
+  const partidoActual = user.activeLiga?.partidosJugados || 0;
+  if (partidoActual + 1 > 12 && user.activeLiga?.tablaCompleta.length) {
+    // console.log('🔍 user >>>> :', user.activeLiga?.tablaCompleta);
+    console.log('🔍 partidoActual >>>> :');
+    const tablaCompleta = user.activeLiga?.tablaCompleta;
+    setTimeout(() => handleFinalizarLiga(tablaCompleta), 10);
+  }
 
   // Vista de liga activa
+  if(user.activeLiga && user.activeLiga.calendario.length === 0){
+    handleSeleccionarLiga(user.activeLiga.ligaId);
+    return null;
+  }
+
   const proximoRival = user.activeLiga &&user.activeLiga.partidosJugados < 12
     ? getEquipoRivalById(user.activeLiga.calendario[user.activeLiga.partidosJugados])
     : null;

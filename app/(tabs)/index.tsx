@@ -8,12 +8,16 @@ import {
   View,
 } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
+import {
+  cantidadJugadores,
+  puntosPorTeam
+} from '../data/jugadores';
 
 export default function HomeScreen() {
   const { user } = useAuth();
   const router = useRouter();
 
-  const hasTeam = user?.currentTeam && user.currentTeam.length === 6;
+  const hasTeam = user?.currentTeam && user.currentTeam.length === cantidadJugadores.TOTAL;
   const hasActiveLiga = user?.activeLiga !== null;
 
   return (
@@ -61,7 +65,7 @@ export default function HomeScreen() {
           <Text style={styles.actionCardDescription}>
             {hasTeam
               ? 'Equipo completo y listo'
-              : 'Arma tu equipo de 6 jugadores'}
+              : `Arma tu equipo de ${cantidadJugadores.TOTAL} jugadores`}
           </Text>
           <View style={styles.actionCardFooter}>
             <Text style={styles.actionCardButton}>
@@ -118,8 +122,8 @@ export default function HomeScreen() {
           <View style={styles.instructionContent}>
             <Text style={styles.instructionTitle}>Arma tu equipo</Text>
             <Text style={styles.instructionText}>
-              Selecciona 6 jugadores: 1 portero, 2 defensas, 2 medios y 2 delanteros.
-              Tienes 20 puntos para gastar.
+              Selecciona {cantidadJugadores.TOTAL} jugadores: {cantidadJugadores.POR} portero, {cantidadJugadores.DEF} defensas, {cantidadJugadores.MED} medios y {cantidadJugadores.DEL} delanteros.
+              Tienes {puntosPorTeam} puntos para gastar.
             </Text>
           </View>
         </View>

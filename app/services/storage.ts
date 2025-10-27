@@ -223,7 +223,7 @@ export const getCurrentUser = async (): Promise<User | null> => {
  * Actualizar usuario
  */
 export const updateUser = async (userId: string, updates: Partial<User>): Promise<boolean> => {
-  try {
+  try {    
     const users = await getAllUsers();
     
     if (!users[userId]) {
@@ -287,7 +287,7 @@ export const startLiga = async (
     golesEnContra: 0,
     partidos: [],
     tablaCompleta: [],
-    calendario: [],
+    calendario,
   };
   
   return await updateUser(userId, { activeLiga });
